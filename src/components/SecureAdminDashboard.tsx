@@ -923,7 +923,7 @@ ${placemarks}
 
         {/* Edit Submission Dialog */}
         <Dialog open={!!editingSubmission} onOpenChange={(open) => !open && setEditingSubmission(null)}>
-          <DialogContent className="max-w-2xl max-h-[90vh]">
+          <DialogContent className="max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
             <DialogHeader>
               <DialogTitle>עריכת דיווח</DialogTitle>
             </DialogHeader>
@@ -992,7 +992,7 @@ ${placemarks}
                 </AlertDialog>
               </div>
             )}
-            <ScrollArea className="max-h-[60vh] pr-4">
+            <ScrollArea className="flex-1 min-h-0 pr-4">
               <div className="space-y-6 py-4">
                 {/* Address */}
                 <div className="space-y-2">
@@ -1155,7 +1155,7 @@ ${placemarks}
                 </div>
               </div>
             </ScrollArea>
-            <DialogFooter className="flex-row-reverse gap-2">
+            <DialogFooter className="flex-row-reverse gap-2 shrink-0">
               <Button variant="outline" onClick={() => setEditingSubmission(null)}>ביטול</Button>
               <Button onClick={handleSaveEdit} disabled={isUploading}>
                 {isUploading && <Loader2 className="h-4 w-4 ml-2 animate-spin" />}
