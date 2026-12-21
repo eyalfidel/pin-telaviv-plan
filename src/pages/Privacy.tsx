@@ -100,7 +100,7 @@ export default function Privacy() {
               יצירת קשר
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-4">
-              לשאלות בנוגע למדיניות הפרטיות, ניתן לפנות ללשכת סגנית ראש העיר לתחבורה, בטיחות וקהילה גאה - מיטל להבי:
+              לשאלות בנוגע למדיניות הפרטיות, ניתן לפנות ללשכת סגנית ראש העירייה לתחבורה ולבטיחות בדרכים מיטל להבי:
             </p>
             <ul className="list-disc list-inside text-muted-foreground space-y-2">
               <li>טלפון: <a href="tel:03-7244655" className="text-primary hover:underline" dir="ltr">03-7244655</a></li>
