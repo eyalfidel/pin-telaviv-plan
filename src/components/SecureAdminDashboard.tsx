@@ -70,7 +70,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import AdminMapView from '@/components/AdminMapView';
 import AdminHeatmapView from '@/components/AdminHeatmapView';
 import AdminFilterPanel from '@/components/AdminFilterPanel';
@@ -992,7 +991,7 @@ ${placemarks}
                 </AlertDialog>
               </div>
             )}
-            <ScrollArea className="flex-1 min-h-0 pr-4">
+            <div className="flex-1 min-h-0 overflow-y-auto pr-4 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:bg-border [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent">
               <div className="space-y-6 py-4">
                 {/* Address */}
                 <div className="space-y-2">
@@ -1154,7 +1153,7 @@ ${placemarks}
                   </div>
                 </div>
               </div>
-            </ScrollArea>
+            </div>
             <DialogFooter className="flex-row-reverse gap-2 shrink-0">
               <Button variant="outline" onClick={() => setEditingSubmission(null)}>ביטול</Button>
               <Button onClick={handleSaveEdit} disabled={isUploading}>
