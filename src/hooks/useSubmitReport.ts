@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/hooks/useAuth';
 import { DbParkingCondition, DbPointOfInterest } from '@/types/database';
 
 interface SubmitReportData {
@@ -22,7 +23,7 @@ interface UseSubmitReportReturn {
   isSubmitting: boolean;
 }
 
-// Rate limiting constants
+// Rate limiting constants (public visitors only; signed-in admins are exempt)
 const RATE_LIMIT_KEY = 'bicycle_submission_rate_limit';
 const RATE_LIMIT_MAX_SUBMISSIONS = 5; // Max submissions per time window
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000; // 1 hour window
@@ -82,6 +83,7 @@ function recordSubmission(): void {
 }
 
 export function useSubmitReport(): UseSubmitReportReturn {
+  const { isAdmin } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const uploadPhoto = async (file: File): Promise<string | null> => {
@@ -108,9 +110,9 @@ export function useSubmitReport(): UseSubmitReportReturn {
   };
 
   const submit = async (data: SubmitReportData): Promise<{ success: boolean; error?: string }> => {
-    // Check rate limit before proceeding
+    // Check rate limit before proceeding (admins enter reports in bulk)
     const rateLimitCheck = checkRateLimit();
-    if (!rateLimitCheck.allowed) {
+    if (!isAdmin && !rateLimitCheck.allowed) {
       return { 
         success: false, 
         error: `הגעת למגבלת הדיווחים. נא לנסות שוב בעוד ${rateLimitCheck.remainingTime} דקות.` 
@@ -151,7 +153,7 @@ export function useSubmitReport(): UseSubmitReportReturn {
       if (insertError) throw insertError;
 
       // Record successful submission for rate limiting
-      recordSubmission();
+      if (!isAdmin) recordSubmission();
 
       return { success: true };
     } catch (err) {
